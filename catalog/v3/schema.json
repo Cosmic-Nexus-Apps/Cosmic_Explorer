@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cosmic-atlas.app/schema/catalog-v3.json",
+  "title": "Cosmic Explorer object (v3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "uid", "kind", "subtype", "name", "display_name", "aliases", "position",
+    "size", "photometry", "distance", "constellation", "physical",
+    "recommended", "relations", "planning", "source"
+  ],
+  "properties": {
+    "uid": { "type": "string", "pattern": "^(N|G|SC|GC|S|X)[0-9]+$" },
+    "kind": {
+      "type": "string",
+      "enum": ["nebula", "galaxy", "cluster", "galaxy_cluster", "star", "extrema"]
+    },
+    "subtype": { "type": ["string", "null"] },
+    "name": { "type": ["string", "null"] },
+    "display_name": { "type": "string", "minLength": 1 },
+    "other_names": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["catalog", "designation", "key"],
+        "properties": {
+          "catalog": { "type": "string", "minLength": 1 },
+          "designation": { "type": "string", "minLength": 1 },
+          "key": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ra_deg", "dec_deg", "epoch", "frame"],
+      "properties": {
+        "ra_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 360 },
+        "dec_deg": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "epoch": { "type": "string", "enum": ["J2000"] },
+        "frame": { "type": "string", "enum": ["ICRS"] }
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["major_arcsec", "minor_arcsec", "pa_deg"],
+      "properties": {
+        "major_arcsec": { "type": ["number", "null"], "minimum": 0 },
+        "minor_arcsec": { "type": ["number", "null"], "minimum": 0 },
+        "pa_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 360 }
+      }
+    },
+    "photometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magnitude", "band", "surface_brightness"],
+      "properties": {
+        "magnitude": { "type": ["number", "null"] },
+        "band": { "type": ["string", "null"], "enum": [null, "V", "B", "R", "G", "J", "H", "K"] },
+        "surface_brightness": { "type": ["number", "null"] }
+      }
+    },
+    "distance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value_pc", "method"],
+      "properties": {
+        "value_pc": { "type": ["number", "null"], "minimum": 0 },
+        "method": { "type": ["string", "null"] }
+      }
+    },
+    "constellation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "abbr"],
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "abbr": { "type": ["string", "null"], "pattern": "^[A-Z][A-Za-z]{2}$" }
+      }
+    },
+    "physical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["opacity", "spectral_type"],
+      "properties": {
+        "opacity": { "type": ["number", "null"], "minimum": 0, "maximum": 5 },
+        "spectral_type": { "type": ["string", "null"] }
+      }
+    },
+    "recommended": { "type": "integer", "minimum": 0, "maximum": 2 },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "target_uid", "target_name"],
+        "properties": {
+          "type": { "type": "string", "enum": ["related_star", "neighbor_star", "member"] },
+          "target_uid": { "type": ["string", "null"] },
+          "target_name": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "planning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["best_months"],
+      "properties": {
+        "best_months": {
+          "type": "array",
+          "maxItems": 3,
+          "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset", "catalog_id"],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "enum": ["nebulae", "galaxies", "star_clusters", "galaxy_clusters", "stars", "extrema"]
+        },
+        "catalog_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -4,6 +4,10 @@ Six CSV files with celestial objects, built for astrophotography planning. They 
 
 **Current version: v2** · 57,380 objects · CC BY-SA 4.0.
 
+A generated, typed view for new consumers lives in **v3** (`docs/v3.md`): the
+same objects, with `null` instead of `0`/`-`, structured aliases, relations and
+a manifest. The CSVs below remain the source of truth.
+
 | File | Objects | Content |
 |---|---:|---|
 | `catalog/nebulae.csv` | 2,646 | emission, reflection, planetary, dark nebulae and supernova remnants |

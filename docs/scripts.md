@@ -12,6 +12,8 @@ python scripts/validate_catalog.py --update-registry   # 3. validation + registr
 python scripts/build_designation_index.py   # 4. regenerate catalog/by-designation/
 python scripts/catalog_audit.py --out docs/history.md
 python scripts/verify_all.py                # 5. every check, 14/14
+python scripts/build_v3.py                  # 6. regenerate the typed v3 export
+python scripts/validate_v3.py               #    and validate it
 ```
 
 Order matters: a designation added now may allow a match on the next run, so the import is repeated until nothing changes.
@@ -29,6 +31,8 @@ Order matters: a designation added now may allow a match on the next run, so the
 | `verify_all.py` | 14 checks: data, registry, aliases, translations, copies |
 | `catalog_audit.py` | v1 vs v2 report: summary plus every column |
 | `convert_catalog.py` | interactive CSV/JSON export into `exports/` |
+| `build_v3.py` | typed v3 distribution: NDJSON, clean CSV, aliases, relations, index, manifest |
+| `validate_v3.py` | schema + cross-file checks on the v3 output |
 | `find_object.py` | name lookup, typo tolerant |
 | `translations_audit.py` | checks translations against the catalog names |
 

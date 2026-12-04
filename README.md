@@ -94,12 +94,15 @@ Position and constellation are complete (100%) in all six catalogs.
 | Cosmic Atlas mobile app | JSON, split into chunks of 500 objects |
 | Cosmic Atlas website | the CSV files, served directly |
 | Cosmic Atlas v1 (legacy) | the CSV files, served directly |
+| New consumers | **v3**: typed NDJSON/CSV, structured aliases and a manifest (`docs/v3.md`) |
 
 ## Quick start
 
 ```bash
 python scripts/find_object.py            # look up an object by name
 python scripts/convert_catalog.py        # export CSV or JSON into exports/
+python scripts/build_v3.py               # typed v3 distribution into exports/v3/
+python scripts/validate_v3.py            # 34 checks on the v3 output
 python scripts/verify_all.py             # run every check
 ```
 
@@ -108,6 +111,7 @@ python scripts/verify_all.py             # run every check
 | Document | Content |
 |---|---|
 | **[docs/catalog.md](docs/catalog.md)** | everything about the data: columns, conventions, order, ID vs UID, duplicates, sources |
+| **[docs/v3.md](docs/v3.md)** | the typed v3 distribution: why, the record, the files, coverage, migration |
 | **[docs/history.md](docs/history.md)** | v1 vs v2: objects, identifiers, every column, what was removed |
 | **[docs/scripts.md](docs/scripts.md)** | the update pipeline and every tool |
 
