@@ -1,5 +1,5 @@
 UID,Name_EN,Name_RO,Name_DE,Name_FR,Name_ES,Name_IT,Name_PT,Name_PL,Name_NL
-SC1,Hyades,Hyadele,Hyaden,,Híades,Iadi,Híades,Hiady,Hyaden
+SC1,Hyades,Hyadele,Hyaden,Hyades,Híades,Iadi,Híades,Hiady,Hyaden
 SC2,Coma Star Cluster,Roiul de stele Coma,Coma-Sternhaufen,Amas d'étoiles Coma,Cúmulo estelar de Coma,Ammasso stellare Coma,Aglomerado estelar Coma,Gromada gwiazd Coma,Coma-sterrenhoop
 SC4,Beehive Cluster,Roiul Stupul,Bienenkorb-Haufen,Amas Crèche,Cúmulo de Pesebre,Ammasso Presepe,Aglomerado Presépio,Gromada Żłóbek,Kribbe-cluster
 SC5,Alpha Persei Cluster,Roiul Alpha Persei,Alpha Persei-Haufen,Amas d'Alpha Persei,Cúmulo de Alpha Persei,Ammasso Alpha Persei,Aglomerado Alpha Persei,Gromada Alpha Persei,Alpha Persei-cluster
@@ -76,3 +76,15 @@ SC1603,Pirate Doubloon Cluster,Roiul Pirate Doubloon,Pirate Doubloon-Haufen,Amas
 SC1616,Lobster Cluster,Roiul Lobster,Lobster-Haufen,Amas Lobster,Cúmulo de Lobster,Ammasso Lobster,Aglomerado Lobster,Gromada Lobster,Lobster-cluster
 SC2086,Cooling Tower Cluster,Roiul Cooling Tower,Cooling Tower-Haufen,Amas Cooling Tower,Cúmulo de Cooling Tower,Ammasso Cooling Tower,Aglomerado Cooling Tower,Gromada Cooling Tower,Cooling Tower-cluster
 SC3142,Fornax Dwarf Cluster 3,Roiul Piticului Fornax 3,Fornax-Zwerg-Haufen 3,Amas du Nain du Fourneau 3,Cúmulo de la Enana de Fornax 3,Ammasso della Nana del Fornace 3,Aglomerado da Anã de Fornax 3,Gromada Karła Pieca 3,Fornax-dwergcluster 3
+SC7,Southern Pleiades,Southern Pleiades,Südliche Plejaden,Pléiades du Sud,Pléyades del Sur,Pleiadi del Sud,Plêiades do Sul,Południowe Plejady,Zuidelijke Plejaden
+SC27,Summer Beehive,Summer Beehive,Sommer-Bienenkorb,Ruche d'été,Colmena de verano,Alveare estivo,Colmeia de verão,Letni Ul,Zomer-Bijenkorf
+SC73,Caroline's Rose,Caroline's Rose,Carolines Rose,Rose de Caroline,Rosa de Caroline,Rosa di Caroline,Rosa de Caroline,Róża Karoliny,Caroline's Roos
+SC79,h Persei,h Persei,h Persei,h Persei,h Persei,h Persei,h Persei,h Persei,h Persei
+SC102,Great Peacock Globular,Great Peacock Globular,Großer Pfau-Kugelsternhaufen,Grand amas globulaire du Paon,Gran cúmulo globular del Pavo,Grande ammasso globulare del Pavone,Grande aglomerado globular do Pavão,Wielka gromada kulista Pawia,Grote Pauw-bolvormige sterrenhoop
+SC126,Southern Beehive,Southern Beehive,Südlicher Bienenkorb,Ruche du Sud,Colmena del Sur,Alveare del Sud,Colmeia do Sul,Południowy Ul,Zuidelijke Bijenkorf
+SC128,Northern Jewel Box,Northern Jewel Box,Nördliche Schmuckschatulle,Écrin du Nord,Joyero del Norte,Scrigno del Nord,Estojo do Norte,Północny Klejnot,Noordelijke Juwelendoos
+SC156,Chi Persei,Chi Persei,Chi Persei,Chi Persei,Chi Persei,Chi Persei,Chi Persei,Chi Persei,Chi Persei
+SC201,Lower Sword,Lower Sword,Unteres Schwert,Épée inférieure,Espada inferior,Spada inferiore,Espada inferior,Dolny Miecz,Lagere Zwaard
+SC263,Great Aquarius Globular,Great Aquarius Globular,Großer Wassermann-Kugelsternhaufen,Grand amas globulaire du Verseau,Gran cúmulo globular de Acuario,Grande ammasso globulare dell'Acquario,Grande aglomerado globular de Aquário,Wielka gromada kulista Wodnika,Grote Waterman-bolvormige sterrenhoop
+SC302,Golden Beehive,Golden Beehive,Goldener Bienenkorb,Ruche dorée,Colmena dorada,Alveare dorato,Colmeia dourada,Złoty Ul,Gouden Bijenkorf
+SC497,Omega Centauri,Omega Centauri,Omega Centauri,Omega Centauri,Omega Centauri,Omega Centauri,Omega Centauri,Omega Centauri,Omega Centauri
