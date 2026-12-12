@@ -79,21 +79,60 @@ def build_registry():
             for row in read_csv(path)
             if row.get("UID")
         }
+    today = date.today().isoformat()
+    previous_datasets = {}
     # UID-urile retrase nu se refolosesc niciodata: se pastreaza la regenerare.
     retired = {}
     if os.path.exists(REGISTRY):
         with open(REGISTRY, encoding="utf-8") as fh:
-            retired.update(json.load(fh).get("retired", {}))
+            existing = json.load(fh)
+        previous_datasets = existing.get("datasets", {})
+        retired.update(existing.get("retired", {}))
+    # A row that disappears from a CSV (removed or merged) must not free its UID:
+    # a later import could reuse it and break every saved user object.
+    for dataset, previous in previous_datasets.items():
+        current = datasets.get(dataset, {})
+        for uid in previous:
+            if uid not in current:
+                retired.setdefault(uid, {
+                    "dataset": dataset,
+                    "date": today,
+                    "reason": "removed_from_catalog",
+                })
     if os.path.exists(ALIASES):
         with open(ALIASES, encoding="utf-8") as fh:
             for old, new in json.load(fh).items():
-                retired.setdefault(old, {"merged_into": new, "date": date.today().isoformat()})
+                retired.setdefault(old, {"merged_into": new, "date": today})
     return {
         "version": 2,
-        "updated_at": date.today().isoformat(),
+        "updated_at": today,
         "datasets": datasets,
         "retired": dict(sorted(retired.items())),
     }
+
+
+def write_registry(data):
+    """Write the registry atomically: a crash never leaves a half-written file."""
+    os.makedirs(CATALOG, exist_ok=True)
+    tmp_path = REGISTRY + ".tmp"
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+        os.replace(tmp_path, REGISTRY)
+    finally:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+
+
+def update_registry(errors):
+    """Regenerate the registry only when validation passed. Returns True on write."""
+    if errors:
+        print(f"Registru NEactualizat: validarea a găsit {len(errors)} erori.")
+        return False
+    write_registry(build_registry())
+    print(f"Registru actualizat: {REGISTRY}")
+    return True
 
 
 def validate(check_sort=False, registry=None):
@@ -264,12 +303,7 @@ def main():
     stats, errors, warnings = validate(check_sort=args.check_sort, registry=registry)
 
     if args.update_registry:
-        data = build_registry()
-        os.makedirs(CATALOG, exist_ok=True)
-        with open(REGISTRY, "w", encoding="utf-8") as fh:
-            json.dump(data, fh, indent=2, ensure_ascii=False)
-            fh.write("\n")
-        print(f"Registru actualizat: {REGISTRY}")
+        update_registry(errors)
 
     if args.json:
         print(json.dumps({"stats": stats, "errors": errors, "warnings": warnings}, indent=2, ensure_ascii=False))
